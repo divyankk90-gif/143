@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Beautiful Girlfriend ✨</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.9.6/lottie.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="background-wrap" id="backgroundWrap">
+        <div class="layer layer-1" data-depth="0.1"></div>
+        <div class="layer layer-2" data-depth="0.2"></div>
+    </div>
+
+    <div class="container" id="mainCard">
+        <div class="confetti-cannon"></div>
+        <div id="lottie-container"></div> <h1 class="personal-heading">Hey Beautiful ❤️</h1>
+        <p id="typewriter-text"></p> <button class="reveal-btn" onclick="revealMessage()">Tap for a Secret Message 🤫</button>
+        <div id="secret-message" class="hidden">I Love You More Than Anything! 🥰</div>
+    </div>
+
+    <div class="floating-hearts"></div>
+
+    </body>
+</html><script>
+    // 1. Confetti Pop on Load
+    confetti({
+        particleCount: 150,
+        spread: 180,
+        origin: { y: 0.6 }
+    });
+
+    // 2. Load Lottie Animation
+    lottie.loadAnimation({
+        container: document.getElementById('lottie-container'), 
+        renderer: 'svg',
+        loop: true,
+        autoplay: true,
+        path: 'https://assets7.lottiefiles.com/packages/lf20_96b4l5sw.json' // Replace with other Lottie URLs if needed
+    });
+
+    // 3. Typewriter Effect
+    const textElement = document.getElementById('typewriter-text');
+    const message = "You're the kindest, most beautiful person I know. Every day you inspire me. This simple code is just a small way to say how special you are to me.";
+    let index = 0;
+
+    function typeWriter() {
+        if (index < message.length) {
+            textElement.innerHTML += message.charAt(index);
+            index++;
+            setTimeout(typeWriter, 40); // Controls typing speed (lower is faster)
+        }
+    }
+    // Start typing after the entry animation is done
+    setTimeout(typeWriter, 1200);
+
+    // 4. Parallax Effect
+    document.addEventListener('mousemove', function(e) {
+        let x = e.clientX / window.innerWidth - 0.5;
+        let y = e.clientY / window.innerHeight - 0.5;
+        
+        const layers = document.querySelectorAll('.layer');
+        layers.forEach(layer => {
+            let depth = layer.getAttribute('data-depth');
+            let moveX = x * depth * 50 + '%'; // Adjust movement intensity
+            let moveY = y * depth * 50 + '%';
+            layer.style.transform = `translate(${moveX}, ${moveY})`;
+        });
+    });
+
+    // 5. Reveal Secret Message
+    function revealMessage() {
+        document.getElementById('secret-message').classList.remove('hidden');
+        document.querySelector('.reveal-btn').classList.add('hidden'); // Hide button
+        
+        // Bonus: Trigger small confetti on reveal
+        confetti({ particleCount: 50, spread: 60 });
+    }
+</script>
